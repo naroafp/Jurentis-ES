@@ -270,17 +270,26 @@ document.addEventListener("DOMContentLoaded", function () {
     // ========================================
     const cookieBanner = document.getElementById('cookie-banner');
 
-    // Consentimiento previo y expreso: nada analítico se carga hasta pulsar "Aceptar".
+    // Consentimiento previo y expreso, por categorías (analítica y publicidad).
     // Seguir navegando o hacer scroll NO equivale a aceptar (criterio AEPD/CEPD).
+    // La categoría de publicidad solo aparece cuando hay IDs configurados en JURENTIS_PUBLICIDAD (cabecera de cada página).
     if (cookieBanner) {
         const CLAVE = 'jurentis-cookies';
-        const leer = () => { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
-        const guardar = (v) => { try { localStorage.setItem(CLAVE, v); } catch (e) {} };
+        const leer = () => (window.jurentisLeerConsentimiento ? window.jurentisLeerConsentimiento() : null);
+        const guardar = (c) => { try { localStorage.setItem(CLAVE, JSON.stringify({ analitica: !!c.analitica, publicidad: !!c.publicidad, fecha: new Date().toISOString().slice(0, 10) })); } catch (e) {} };
+        const publicidadActiva = () => !!(window.jurentisPublicidadActiva && window.jurentisPublicidadActiva());
         const panel = document.getElementById('cookie-config');
-        const casilla = document.getElementById('cookie-analiticas');
+        const casillaAnalitica = document.getElementById('cookie-analiticas');
+        const casillaPublicidad = document.getElementById('cookie-publicidad');
+        const etiquetaPublicidad = document.getElementById('cookie-publicidad-label');
+        const textoPublicidad = document.getElementById('cookie-texto-publicidad');
         const btnConfig = document.getElementById('btn-configurar');
 
         try { localStorage.removeItem('cookies-aceptadas'); } catch (e) {} // consentimiento antiguo (por scroll), no válido
+        if (publicidadActiva()) {
+            if (etiquetaPublicidad) etiquetaPublicidad.hidden = false;
+            if (textoPublicidad) textoPublicidad.hidden = false;
+        }
 
         const mostrar = () => {
             cookieBanner.style.display = 'block';
@@ -290,36 +299,41 @@ document.addEventListener("DOMContentLoaded", function () {
             cookieBanner.classList.remove('show');
             setTimeout(() => { cookieBanner.style.display = 'none'; }, 700);
         };
-        const borrarCookiesAnaliticas = () => {
+        const borrarCookies = (prefijos) => {
             document.cookie.split(';').forEach(c => {
                 const nombre = c.split('=')[0].trim();
-                if (nombre.startsWith('_ga')) {
+                if (prefijos.some(pr => nombre.startsWith(pr))) {
                     const dominios = ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')];
                     dominios.forEach(d => { document.cookie = nombre + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; });
                 }
             });
         };
+        const aplicar = (c) => {
+            guardar(c);
+            if (c.analitica && window.jurentisCargarAnalitica) window.jurentisCargarAnalitica();
+            if (c.publicidad && window.jurentisCargarPublicidad) window.jurentisCargarPublicidad();
+            if (window.gtag) window.gtag('consent', 'update', {
+                analytics_storage: c.analitica ? 'granted' : 'denied',
+                ad_storage: c.publicidad ? 'granted' : 'denied',
+                ad_user_data: c.publicidad ? 'granted' : 'denied',
+                ad_personalization: c.publicidad ? 'granted' : 'denied'
+            });
+            if (!c.analitica) borrarCookies(['_ga']);
+            if (!c.publicidad) borrarCookies(['_gcl', '_fbp', '_fbc']);
+            ocultar();
+        };
 
-        window.aceptarCookies = function () {
-            guardar('aceptadas');
-            if (window.jurentisCargarAnalitica) window.jurentisCargarAnalitica();
-            ocultar();
-        };
-        window.rechazarCookies = function () {
-            guardar('rechazadas');
-            if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-            borrarCookiesAnaliticas();
-            ocultar();
-        };
+        window.aceptarCookies = function () { aplicar({ analitica: true, publicidad: publicidadActiva() }); };
+        window.rechazarCookies = function () { aplicar({ analitica: false, publicidad: false }); };
         window.configurarCookies = function () {
             if (panel.hidden) {
+                const c = leer() || {};
                 panel.hidden = false;
-                casilla.checked = leer() === 'aceptadas';
+                casillaAnalitica.checked = !!c.analitica;
+                if (casillaPublicidad) casillaPublicidad.checked = !!c.publicidad;
                 btnConfig.textContent = 'Guardar selección';
-            } else if (casilla.checked) {
-                aceptarCookies();
             } else {
-                rechazarCookies();
+                aplicar({ analitica: casillaAnalitica.checked, publicidad: publicidadActiva() && casillaPublicidad && casillaPublicidad.checked });
             }
         };
         window.abrirCookies = function () {
@@ -328,7 +342,9 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrar();
         };
 
-        if (!leer()) setTimeout(mostrar, 800);
+        // Se pregunta si no hay elección, o si se activó la publicidad después de una elección antigua que no la incluía.
+        const actual = leer();
+        if (!actual || (publicidadActiva() && actual.antiguo)) setTimeout(mostrar, 800);
     } else {
         window.abrirCookies = function () {};
     }

@@ -3,21 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Analytics: solo se carga si el usuario acepta las cookies analíticas -->
+    <!-- Consentimiento de cookies: nada de analítica ni publicidad se carga sin aceptación previa -->
     <script>
+      // IDs de publicidad: se rellenan al activar campañas. Mientras estén vacíos, el banner no pregunta por publicidad.
+      window.JURENTIS_PUBLICIDAD = { googleAds: '', metaPixel: '' };
+      window.jurentisPublicidadActiva = function () { var c = window.JURENTIS_PUBLICIDAD; return !!(c.googleAds || c.metaPixel); };
+      window.jurentisLeerConsentimiento = function () {
+        try {
+          var v = localStorage.getItem('jurentis-cookies');
+          if (!v) return null;
+          if (v === 'aceptadas') return { analitica: true, publicidad: false, antiguo: true };
+          if (v === 'rechazadas') return { analitica: false, publicidad: false, antiguo: true };
+          return JSON.parse(v);
+        } catch (e) { return null; }
+      };
+      window.jurentisGtag = function () {
+        if (!window.__jurentisGtagCargado) {
+          window.__jurentisGtagCargado = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR';
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          gtag('js', new Date());
+        }
+      };
       window.jurentisCargarAnalitica = function () {
         if (window.__jurentisGA) return;
         window.__jurentisGA = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR';
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { dataLayer.push(arguments); };
-        gtag('js', new Date());
+        window.jurentisGtag();
+        gtag('consent', 'update', { analytics_storage: 'granted' });
         gtag('config', 'G-X4PKPWF0KR', { anonymize_ip: true });
       };
-      try { if (localStorage.getItem('jurentis-cookies') === 'aceptadas') window.jurentisCargarAnalitica(); } catch (e) {}
+      window.jurentisCargarPublicidad = function () {
+        if (window.__jurentisAds || !window.jurentisPublicidadActiva()) return;
+        window.__jurentisAds = true;
+        var c = window.JURENTIS_PUBLICIDAD;
+        if (c.googleAds) {
+          window.jurentisGtag();
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+          gtag('config', c.googleAds);
+        }
+        if (c.metaPixel) {
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', c.metaPixel);
+          fbq('track', 'PageView');
+        }
+      };
+      (function () {
+        var c = window.jurentisLeerConsentimiento();
+        if (!c) return;
+        if (c.analitica) window.jurentisCargarAnalitica();
+        if (c.publicidad) window.jurentisCargarPublicidad();
+      })();
     </script>
 
     <!-- TÍTULO Y DESCRIPCIÓN OPTIMIZADOS (se verán exactamente así en Google) -->
@@ -638,12 +678,13 @@
         <div class="cookie-content container">
             <p>
                 Usamos cookies técnicas necesarias para que la web funcione y, <strong>solo si lo aceptas</strong>,
-                cookies analíticas de Google Analytics para conocer cómo se usa la web.
+                cookies analíticas de Google Analytics para conocer cómo se usa la web<span id="cookie-texto-publicidad" hidden> y cookies de publicidad de Google y Meta para medir nuestras campañas</span>.
                 Puedes aceptarlas, rechazarlas o configurarlas. <a href="politica-cookies.html">Más información</a>
             </p>
             <div class="cookie-config" id="cookie-config" hidden>
                 <label><input type="checkbox" checked disabled> Técnicas (necesarias)</label>
                 <label><input type="checkbox" id="cookie-analiticas"> Analíticas (Google Analytics)</label>
+                <label id="cookie-publicidad-label" hidden><input type="checkbox" id="cookie-publicidad"> Publicidad (Google Ads y Meta)</label>
             </div>
             <div class="cookie-buttons">
                 <button type="button" class="btn-config" onclick="rechazarCookies()">Rechazar</button>

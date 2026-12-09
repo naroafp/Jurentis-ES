@@ -15,21 +15,61 @@
         main { padding-top: 100px; }
         @media (max-width: 991.98px) { main { padding-top: 80px; } }
     </style>
-    <!-- Google Analytics: solo se carga si el usuario acepta las cookies analíticas -->
+    <!-- Consentimiento de cookies: nada de analítica ni publicidad se carga sin aceptación previa -->
     <script>
+      // IDs de publicidad: se rellenan al activar campañas. Mientras estén vacíos, el banner no pregunta por publicidad.
+      window.JURENTIS_PUBLICIDAD = { googleAds: '', metaPixel: '' };
+      window.jurentisPublicidadActiva = function () { var c = window.JURENTIS_PUBLICIDAD; return !!(c.googleAds || c.metaPixel); };
+      window.jurentisLeerConsentimiento = function () {
+        try {
+          var v = localStorage.getItem('jurentis-cookies');
+          if (!v) return null;
+          if (v === 'aceptadas') return { analitica: true, publicidad: false, antiguo: true };
+          if (v === 'rechazadas') return { analitica: false, publicidad: false, antiguo: true };
+          return JSON.parse(v);
+        } catch (e) { return null; }
+      };
+      window.jurentisGtag = function () {
+        if (!window.__jurentisGtagCargado) {
+          window.__jurentisGtagCargado = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR';
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          gtag('js', new Date());
+        }
+      };
       window.jurentisCargarAnalitica = function () {
         if (window.__jurentisGA) return;
         window.__jurentisGA = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR';
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { dataLayer.push(arguments); };
-        gtag('js', new Date());
+        window.jurentisGtag();
+        gtag('consent', 'update', { analytics_storage: 'granted' });
         gtag('config', 'G-X4PKPWF0KR', { anonymize_ip: true });
       };
-      try { if (localStorage.getItem('jurentis-cookies') === 'aceptadas') window.jurentisCargarAnalitica(); } catch (e) {}
+      window.jurentisCargarPublicidad = function () {
+        if (window.__jurentisAds || !window.jurentisPublicidadActiva()) return;
+        window.__jurentisAds = true;
+        var c = window.JURENTIS_PUBLICIDAD;
+        if (c.googleAds) {
+          window.jurentisGtag();
+          gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+          gtag('config', c.googleAds);
+        }
+        if (c.metaPixel) {
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', c.metaPixel);
+          fbq('track', 'PageView');
+        }
+      };
+      (function () {
+        var c = window.jurentisLeerConsentimiento();
+        if (!c) return;
+        if (c.analitica) window.jurentisCargarAnalitica();
+        if (c.publicidad) window.jurentisCargarPublicidad();
+      })();
     </script>
 </head>
 <body>
@@ -79,16 +119,18 @@
                             <tbody>
                                 <tr><td>jurentis-cookies (almacenamiento local)</td><td>Propia</td><td>Recordar tu elección sobre las cookies</td><td>Hasta que la borres</td><td>No (técnica)</td></tr>
                                 <tr><td>_ga, _ga_*</td><td>Google (Google Analytics)</td><td>Analítica: medir visitas y uso de la web de forma agregada</td><td>Hasta 2 años</td><td>Sí</td></tr>
+                                <tr><td>_gcl_au, _gcl_aw</td><td>Google (Google Ads)</td><td>Publicidad: medir qué anuncios generan contactos</td><td>Hasta 90 días</td><td>Sí</td></tr>
+                                <tr><td>_fbp, _fbc</td><td>Meta (Facebook e Instagram)</td><td>Publicidad: medir qué anuncios generan contactos</td><td>Hasta 90 días</td><td>Sí</td></tr>
                             </tbody>
                         </table>
                         </div>
-                        <p>Las cookies analíticas <strong>solo se instalan si pulsas «Aceptar»</strong> o las activas en «Configurar». Si las rechazas o no eliges nada, no se carga Google Analytics. Seguir navegando no supone aceptar las cookies.</p>
+                        <p>Las cookies analíticas y de publicidad <strong>solo se instalan si pulsas «Aceptar»</strong> o las activas en «Configurar». Si las rechazas o no eliges nada, no se carga ninguna de ellas. Seguir navegando no supone aceptar las cookies. Las cookies de publicidad solo se usan cuando tenemos campañas activas; en ese caso el aviso de cookies te pedirá tu consentimiento de forma específica.</p>
 
                         <h5>Cómo cambiar o retirar tu consentimiento</h5>
                         <p>Puedes cambiar tu elección en cualquier momento desde el enlace <a href="#" onclick="abrirCookies(); return false;">Configurar cookies</a>, disponible en el pie de todas las páginas. También puedes borrar o bloquear las cookies desde la configuración de tu navegador.</p>
 
                         <h5>Transferencias internacionales</h5>
-                        <p>Google puede tratar datos fuera del Espacio Económico Europeo. Más información en la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad de Google</a>.</p>
+                        <p>Google y Meta pueden tratar datos fuera del Espacio Económico Europeo. Más información en la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad de Google</a> y en la <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Política de privacidad de Meta</a>.</p>
                     </div>
                 </div>
             </div>
@@ -125,12 +167,13 @@
         <div class="cookie-content container">
             <p>
                 Usamos cookies técnicas necesarias para que la web funcione y, <strong>solo si lo aceptas</strong>,
-                cookies analíticas de Google Analytics para conocer cómo se usa la web.
+                cookies analíticas de Google Analytics para conocer cómo se usa la web<span id="cookie-texto-publicidad" hidden> y cookies de publicidad de Google y Meta para medir nuestras campañas</span>.
                 Puedes aceptarlas, rechazarlas o configurarlas. <a href="politica-cookies.html">Más información</a>
             </p>
             <div class="cookie-config" id="cookie-config" hidden>
                 <label><input type="checkbox" checked disabled> Técnicas (necesarias)</label>
                 <label><input type="checkbox" id="cookie-analiticas"> Analíticas (Google Analytics)</label>
+                <label id="cookie-publicidad-label" hidden><input type="checkbox" id="cookie-publicidad"> Publicidad (Google Ads y Meta)</label>
             </div>
             <div class="cookie-buttons">
                 <button type="button" class="btn-config" onclick="rechazarCookies()">Rechazar</button>
