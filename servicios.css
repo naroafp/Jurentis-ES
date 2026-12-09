@@ -1,0 +1,34 @@
+/* Páginas de servicio (reclamar-tarjeta-revolving, etc.). Usa los colores de styles.css */
+.pagina-servicio { padding-top: 76px; background: var(--gris-claro); }
+.servicio-hero { background: var(--verde-oscuro); color: #fff; padding: 2.5rem 0 3rem; }
+.servicio-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: .5rem 0 1rem; color: #fff; }
+.servicio-hero .entradilla { font-size: 1.15rem; line-height: 1.55; max-width: 38rem; color: #e8f3f0; }
+.migas { font-size: .9rem; color: var(--verde-aguamarina); }
+.migas a { color: var(--verde-aguamarina); text-decoration: underline; }
+/* El botón principal usa el estilo de marca de styles.css */
+.pagina-servicio .btn.btn-cta-sec { background-color: transparent !important; border: 1.5px solid #fff !important; white-space: nowrap; }
+.pagina-servicio .btn.btn-cta-sec:hover { background-color: rgba(255,255,255,.12) !important; }
+.nota-cta { font-size: .9rem; color: var(--verde-aguamarina); margin-top: .75rem; }
+.cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cifras div { background: rgba(255,255,255,.07); border: 1px solid rgba(163,216,208,.35); border-radius: 12px; padding: 1rem; }
+.cifras strong { display: block; font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--verde-aguamarina); line-height: 1.1; }
+.cifras span { font-size: .9rem; color: #e8f3f0; }
+.servicio-cuerpo { padding-top: 3rem; padding-bottom: 3rem; }
+.servicio-cuerpo article { font-size: 1.05rem; line-height: 1.7; color: #1f2a27; }
+.servicio-cuerpo article h2 { color: var(--verde-oscuro); font-size: 1.6rem; margin: 2.2rem 0 .8rem; }
+.servicio-cuerpo article h2:first-child { margin-top: 0; }
+.servicio-cuerpo article h3 { color: var(--verde-medio); font-size: 1.2rem; margin: 1.4rem 0 .5rem; }
+.lista-check { padding-left: 1.2rem; }
+.lista-check li { margin-bottom: .6rem; }
+.pasos { padding-left: 1.4rem; }
+.pasos li { margin-bottom: .7rem; padding-left: .3rem; }
+.pasos li::marker { color: var(--verde-medio); font-weight: 700; }
+.faq details { background: #fff; border-radius: 10px; padding: .9rem 1.1rem; margin-bottom: .6rem; box-shadow: 0 1px 3px rgba(26,60,52,.08); }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--verde-oscuro); }
+.faq details p { margin: .6rem 0 0; }
+.autor { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d9e2df; font-size: .9rem; color: #5b6965; }
+.caja-lateral { background: #fff; border-radius: 12px; padding: 1.4rem; box-shadow: 0 2px 10px rgba(26,60,52,.08); margin-bottom: 1.2rem; }
+.caja-lateral h2 { color: var(--verde-oscuro); }
+.caja-lateral li { margin-bottom: .5rem; }
+@media (min-width: 992px) { aside .caja-lateral:first-child { position: sticky; top: 100px; } }
+@media (max-width: 575.98px) { .servicio-hero .btn { width: 100%; } }
