@@ -263,17 +263,20 @@ canvas:not(:supported) + .fallback-bg { display: block; }
 }
 
 /* ==================== PREGUNTAS FRECUENTES ==================== */
-#preguntas-frecuentes .accordion-button {
+#preguntas-frecuentes .accordion-button,
+.pagina-servicio .accordion-button {
     background-color: var(--blanco);
     color: var(--verde-oscuro);
     font-weight: 500;
     border-radius: 8px !important;
 }
-#preguntas-frecuentes .accordion-button:not(.collapsed) {
+#preguntas-frecuentes .accordion-button:not(.collapsed),
+.pagina-servicio .accordion-button:not(.collapsed) {
     background-color: var(--verde-medio);
     color: var(--blanco);
 }
-#preguntas-frecuentes .accordion-button:focus {
+#preguntas-frecuentes .accordion-button:focus,
+.pagina-servicio .accordion-button:focus {
     box-shadow: 0 0 0 0.2rem rgba(46, 125, 104, 0.25);
 }
 
