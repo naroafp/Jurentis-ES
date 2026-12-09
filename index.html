@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR"></script>
+    <!-- Google Analytics: solo se carga si el usuario acepta las cookies analíticas -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-X4PKPWF0KR');
+      window.jurentisCargarAnalitica = function () {
+        if (window.__jurentisGA) return;
+        window.__jurentisGA = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X4PKPWF0KR';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-X4PKPWF0KR', { anonymize_ip: true });
+      };
+      try { if (localStorage.getItem('jurentis-cookies') === 'aceptadas') window.jurentisCargarAnalitica(); } catch (e) {}
     </script>
 
     <!-- TÍTULO Y DESCRIPCIÓN OPTIMIZADOS (se verán exactamente así en Google) -->
@@ -55,6 +62,8 @@
       "telephone": "+34672857131",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Plaza del Callao, 1, 2ª planta, oficina 6",
+        "postalCode": "28013",
         "addressLocality": "Madrid",
         "addressRegion": "Madrid",
         "addressCountry": "ES"
@@ -166,7 +175,7 @@
                         <div class="card-content d-flex flex-column align-items-center justify-content-center">
                             <i class="fas fa-home icono d-block mb-2"></i>
                             <strong class="d-block fw-bold">Hipoteca</strong>
-                            <small class="d-block text-muted text-center">(IRPH, gastos, suelo)</small>
+                            <small class="d-block text-muted text-center">(gastos, suelo, seguros)</small>
                         </div>
                     </label>
                 </div>
@@ -278,7 +287,7 @@
             <a href="#contacto">Contáctanos</a> para resolver tus necesidades jurídicas.</p>
             <div class="row mt-5">
                 <div class="col-md-4 text-center mb-4">
-                    <div class="value-card p-4 rounded-3 shadow-sm">
+                    <div class="value-card p-4 rounded-3 shadow-sm h-100">
                         <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Experiencia">
                             <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
                             <line x1="30" y1="10" x2="30" y2="50" stroke="currentColor" stroke-width="1.5"/>
@@ -289,7 +298,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 text-center mb-4">
-                    <div class="value-card p-4 rounded-3 shadow-sm">
+                    <div class="value-card p-4 rounded-3 shadow-sm h-100">
                         <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Compromiso">
                             <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
                             <path d="M20 30 Q30 20, 40 30" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -300,13 +309,14 @@
                     </div>
                 </div>
                 <div class="col-md-4 text-center mb-4">
-                    <div class="value-card p-4 rounded-3 shadow-sm">
+                    <div class="value-card p-4 rounded-3 shadow-sm h-100">
                         <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Resultados">
                             <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
                             <polygon points="30,15 40,30 30,45 20,30" fill="currentColor" opacity="0.3"/>
                         </svg>
                         <h3>Resultados</h3>
-                        <p>Analizamos la viabilidad de cada asunto con rigor. Con ello obtenemos altas tasas de éxito y la máxima satisfacción de nuestros clientes.</p>
+                        <p>Más de 1.000 expedientes defendidos y más del 99% con resultado favorable para el cliente*. Solo aceptamos los asuntos que vemos viables.</p>
+                        <p class="text-muted mb-0" style="font-size:.75rem;line-height:1.3">*Datos internos sobre asuntos finalizados. No garantizan el resultado de cada caso.</p>
                     </div>
                 </div>
             </div>
@@ -407,7 +417,7 @@
                         <img src="images/blog1.jpg" class="card-img-top" alt="Financiación con T.A.E. usurario" loading="lazy">
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Financiación de compras con T.A.E. usurario</h3>
-                            <p class="card-text flex-grow-1">Te esperamos como revisar si un interés remuneratorio es o no usurario.</p>
+                            <p class="card-text flex-grow-1">Te explicamos cómo comprobar si un interés remuneratorio es o no usurario.</p>
                             <a href="blog1.html" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
                         </div>
                     </div>
@@ -482,7 +492,7 @@
                     </h2>
                     <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
-                            <strong>Si no ganamos, no cobramos</strong> en asuntos de usura, revolving y cláusulas abusivas. Para el resto de asuntos ofrecemos estudio de viabilidad gratuito y proporcionamos presupuesto detallado sin compromiso.
+                            <strong>Si no ganamos, no cobramos</strong> en asuntos de usura, revolving y cláusulas abusivas: si no se obtiene una resolución favorable, no pagas nuestros honorarios. Antes de empezar te explicamos por escrito, en la hoja de encargo, cómo se cobran los honorarios si se gana, quién asume los gastos de procurador y el riesgo de una eventual condena en costas. Para el resto de asuntos ofrecemos estudio de viabilidad gratuito y presupuesto detallado sin compromiso.
                         </div>
                     </div>
                 </div>
@@ -578,9 +588,10 @@
                 </div>
                 <div class="col-md-6">
                     <h3>Información de Contacto</h3>
-                    <p><strong>Teléfono:</strong> <a href="tel:+34672857131">+34 672 85 71 31</a></p>
+                    <p><strong>Teléfonos:</strong> <a href="tel:+34672857131">672 85 71 31</a> · <a href="tel:+34911465474">911 46 54 74</a></p>
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/34672857131" target="_blank" rel="noopener">672 85 71 31</a></p>
                     <p><strong>Correo:</strong> <a href="mailto:info@jurentis.es">info@jurentis.es</a></p>
-                    <p><strong>Dirección:</strong> Plaza del Callao, núm. 1, Planta 2ª, Oficina 206, 28013, Madrid, España</p>
+                    <p><strong>Dirección:</strong> Plaza del Callao nº 1, 2ª planta, oficina 6, 28013 Madrid</p>
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d189.8442905485303!2d-3.706327144937885!3d40.41973454468418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287c454e5b33%3A0x17210f008a30d04c!2sPl.%20del%20Callao%2C%201%2C%20Centro%2C%2028013%20Madrid!5e0!3m2!1ses!2ses!4v1765301081472!5m2!1ses!2ses"
                         width="100%" height="250" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
@@ -592,7 +603,7 @@
     <!-- FOOTER -->
     <footer class="bg-dark text-white text-center py-4">
         <div class="container">
-            <p class="mb-2">© 2025 Jurentis. Todos los derechos reservados.</p>
+            <p class="mb-2">© 2026 Jurentis. Todos los derechos reservados.</p>
             <p class="mb-2">
                 <a href="https://www.instagram.com/jurentis.abogados" target="_blank" class="text-white mx-2" aria-label="Instagram">
                     <i class="fab fa-instagram fa-lg"></i>
@@ -607,7 +618,8 @@
             <p class="mb-0 small">
                 <a href="aviso-legal.html" class="text-white text-decoration-underline">Aviso Legal</a> · 
                 <a href="politica-privacidad.html" class="text-white text-decoration-underline">Política de Privacidad</a> · 
-                <a href="politica-cookies.html" class="text-white text-decoration-underline">Política de Cookies</a>
+                <a href="politica-cookies.html" class="text-white text-decoration-underline">Política de Cookies</a> · 
+                <a href="#" class="text-white text-decoration-underline" onclick="abrirCookies(); return false;">Configurar cookies</a>
             </p>
             <p class="mb-0"><a href="#inicio" class="text-white text-decoration-underline">Volver arriba</a></p>
         </div>
@@ -619,17 +631,23 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- BANNER DE COOKIES (¡AÑADIDO Y PERFECTAMENTE INTEGRADO!) -->
-    <div id="cookie-banner">
+
+    <!-- BANNER DE COOKIES (consentimiento previo, con opción de rechazar) -->
+    <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
         <div class="cookie-content container">
             <p>
-                Usamos cookies propias y de terceros para mejorar tu experiencia y realizar análisis estadístico. 
-                Si continúas navegando, consideramos que aceptas su uso. 
-                <a href="politica-cookies.html">Más información</a>
+                Usamos cookies técnicas necesarias para que la web funcione y, <strong>solo si lo aceptas</strong>,
+                cookies analíticas de Google Analytics para conocer cómo se usa la web.
+                Puedes aceptarlas, rechazarlas o configurarlas. <a href="politica-cookies.html">Más información</a>
             </p>
+            <div class="cookie-config" id="cookie-config" hidden>
+                <label><input type="checkbox" checked disabled> Técnicas (necesarias)</label>
+                <label><input type="checkbox" id="cookie-analiticas"> Analíticas (Google Analytics)</label>
+            </div>
             <div class="cookie-buttons">
-                <button class="btn-config" onclick="configurarCookies()">Configurar</button>
-                <button class="btn-aceptar" onclick="aceptarCookies()">Aceptar todas</button>
+                <button type="button" class="btn-config" onclick="rechazarCookies()">Rechazar</button>
+                <button type="button" class="btn-config" id="btn-configurar" onclick="configurarCookies()">Configurar</button>
+                <button type="button" class="btn-aceptar" onclick="aceptarCookies()">Aceptar</button>
             </div>
         </div>
     </div>
