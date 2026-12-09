@@ -372,3 +372,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+// ========================================
+// MEDICIÓN DE CONTACTOS (solo si el usuario aceptó las cookies analíticas)
+// Eventos GA4: contacto_whatsapp, contacto_telefono, contacto_email
+// ========================================
+document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    var evento = null;
+    if (/wa\.me|whatsapp\.com/i.test(href)) evento = 'contacto_whatsapp';
+    else if (/^tel:/i.test(href)) evento = 'contacto_telefono';
+    else if (/^mailto:/i.test(href)) evento = 'contacto_email';
+    if (!evento) return;
+    window.gtag('event', evento, {
+        pagina: location.pathname,
+        ubicacion: a.classList.contains('whatsapp-btn') ? 'boton_flotante' : (a.closest('nav,header,footer,section') || {}).id || 'contenido',
+        transport_type: 'beacon'
+    });
+}, true);
