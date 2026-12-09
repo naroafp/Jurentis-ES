@@ -23,9 +23,6 @@
 .pasos { padding-left: 1.4rem; }
 .pasos li { margin-bottom: .7rem; padding-left: .3rem; }
 .pasos li::marker { color: var(--verde-medio); font-weight: 700; }
-.faq details { background: #fff; border-radius: 10px; padding: .9rem 1.1rem; margin-bottom: .6rem; box-shadow: 0 1px 3px rgba(26,60,52,.08); }
-.faq summary { cursor: pointer; font-weight: 600; color: var(--verde-oscuro); }
-.faq details p { margin: .6rem 0 0; }
 .autor { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d9e2df; font-size: .9rem; color: #5b6965; }
 .caja-lateral { background: #fff; border-radius: 12px; padding: 1.4rem; box-shadow: 0 2px 10px rgba(26,60,52,.08); margin-bottom: 1.2rem; }
 .caja-lateral h2 { color: var(--verde-oscuro); }
@@ -35,3 +32,6 @@
 .caja-lateral .btn { min-width: 0 !important; white-space: normal !important; text-align: center; width: 100% !important; max-width: 100%; box-sizing: border-box; padding: 12px 16px !important; font-size: 1rem; }
 .pagina-servicio .btn i.me-2 { margin-right: 0 !important; }
 .caja-lateral .btn { gap: 8px !important; font-size: .95rem !important; padding: 12px 10px !important; }
+.pagina-servicio .accordion { margin-top: 1rem; }
+.pagina-servicio .accordion-button { font-size: 1.02rem; }
+.servicio-cuerpo article .accordion-header { margin: 0; font-size: inherit; }
