@@ -747,3 +747,13 @@ footer a.text-white:hover {
     #cookie-banner .cookie-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
     #cookie-banner .cookie-buttons button { margin-left: 0; flex: 1 1 auto; }
 }
+
+/* MÓVIL: evitar desbordamiento horizontal (10/12/2026) */
+html, body { overflow-x: clip; }
+@media (max-width: 576px) {
+    .btn { white-space: normal; max-width: 100%; }
+    #btnEnviar { min-width: 0 !important; width: 100%; padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+    .title-wrapper { padding: 0 24px; }
+    .title-oval { width: calc(100% + 16px); min-width: 0; }
+    #cookie-banner .cookie-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+}
