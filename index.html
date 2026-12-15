@@ -96,8 +96,18 @@
                     <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="#viabilidad">Viabilidad</a></li>
                     <li class="nav-item"><a class="nav-link" href="#sobre-nosotros">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Servicios</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/reclamar-tarjeta-revolving/">Tarjetas revolving</a></li>
+                            <li><a class="dropdown-item" href="/prestamos-y-creditos-al-consumo/">Préstamos y créditos al consumo</a></li>
+                            <li><a class="dropdown-item" href="/defensa-fondos-de-recobro/">Deudas con fondos de recobro</a></li>
+                            <li><a class="dropdown-item" href="/reclamaciones-hipoteca/">Reclamaciones de hipoteca</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#servicios">Todos los servicios</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/blog/">Blog</a></li>
                     <li class="nav-item"><a class="nav-link" href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
                 </ul>
@@ -348,38 +358,52 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card service-card h-100 text-center p-4 shadow-sm">
-                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Nulidad contrato">
-                            <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <line x1="15" y1="30" x2="45" y2="30" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="20" cy="20" r="5" fill="currentColor" opacity="0.3"/>
-                            <circle cx="40" cy="40" r="5" fill="currentColor" opacity="0.3"/>
-                        </svg>
-                        <h3 class="card-title">Nulidad contrato y cláusulas</h3>
-                        <p class="card-text">En algunos productos financieros como hipotecas, tarjetas, créditos o cuentas corrientes se imponen intereses usurarios y comisiones abusivas a los consumidores. <a href="/reclamar-tarjeta-revolving/">Cómo reclamar una tarjeta revolving</a> · <a href="/reclamaciones-hipoteca/">Reclamaciones de hipoteca</a> · <a href="/prestamos-y-creditos-al-consumo/">Préstamos y créditos al consumo</a> · <a href="#contacto">Revisa gratis tu contrato</a>.</p>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="22" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17" y1="28" x2="43" y2="28" stroke="currentColor" stroke-width="2"/></svg>
+                        <h3 class="card-title">Tarjetas revolving</h3>
+                        <p class="card-text flex-grow-1">Si pagas cada mes y la deuda apenas baja, puede haber usura o falta de transparencia. Reclamamos a Wizink, Cofidis, Cetelem, Carrefour PASS y otras.</p>
+                        <a href="/reclamar-tarjeta-revolving/" class="btn-leer-mas mt-auto mx-auto d-block">Ver más</a>
                     </div>
                 </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card service-card h-100 text-center p-4 shadow-sm">
-                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Entrega documentación">
-                            <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <rect x="20" y="20" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <line x1="15" y1="15" x2="45" y2="45" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-                        </svg>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 38 L28 30 L33 34 L41 24" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="41" cy="24" r="2" fill="currentColor"/></svg>
+                        <h3 class="card-title">Préstamos y créditos al consumo</h3>
+                        <p class="card-text flex-grow-1">Préstamos personales, microcréditos y financiación de coches o tratamientos: intereses usurarios, comisiones de apertura e impago y créditos vinculados.</p>
+                        <a href="/prestamos-y-creditos-al-consumo/" class="btn-leer-mas mt-auto mx-auto d-block">Ver más</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 17 L41 22 L41 31 C41 37 36 41 30 43 C24 41 19 37 19 31 L19 22 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        <h3 class="card-title">Deudas con fondos de recobro</h3>
+                        <p class="card-text flex-grow-1">¿Te reclama una deuda Kruk, Cabot, EOS o Intrum? No pagues ni reconozcas nada sin revisarlo. Te defendemos también frente a monitorios.</p>
+                        <a href="/defensa-fondos-de-recobro/" class="btn-leer-mas mt-auto mx-auto d-block">Ver más</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 31 L30 20 L42 31" fill="none" stroke="currentColor" stroke-width="2"/><rect x="22" y="31" width="16" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        <h3 class="card-title">Reclamaciones de hipoteca</h3>
+                        <p class="card-text flex-grow-1">Gastos hipotecarios, cláusula suelo, seguros vinculados, cláusula 360/365 y comisión de subrogación.</p>
+                        <a href="/reclamaciones-hipoteca/" class="btn-leer-mas mt-auto mx-auto d-block">Ver más</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M25 20 L30 35 L35 20" fill="none" stroke="currentColor" stroke-width="2"/><line x1="30" y1="35" x2="30" y2="45" stroke="currentColor" stroke-width="2"/></svg>
+                        <h3 class="card-title">Ficheros de morosos</h3>
+                        <p class="card-text flex-grow-1">Te han incluido en ASNEF, BADEXCUG o en la CIRBE por una deuda discutida o indebida: reclamamos frente a la entidad que dio de alta tus datos.</p>
+                        <a href="#contacto" class="btn-leer-mas mt-auto mx-auto d-block">Consúltanos</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
+                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="21" y="18" width="18" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="25" y1="25" x2="35" y2="25" stroke="currentColor" stroke-width="2"/><line x1="25" y1="31" x2="35" y2="31" stroke="currentColor" stroke-width="2"/></svg>
                         <h3 class="card-title">Entrega de documentación</h3>
-                        <p class="card-text">Las entidades están obligadas a facilitar gratuitamente al consumidor una copia del contrato, cuadro de amortización y extractos mensuales. ¿No quieren dártelo? <a href="#contacto">Solicita ayuda</a>.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="card service-card h-100 text-center p-4 shadow-sm">
-                        <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-label="Cancelación datos">
-                            <circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <path d="M25 20 L30 35 L35 20" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <line x1="30" y1="35" x2="30" y2="45" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                        <h3 class="card-title">Cancelación datos ficheros</h3>
-                        <p class="card-text">Reclamamos frente a la entidad que ha dado de alta tus datos por una deuda en un fichero de solvencia como ASNEF, BADEXCUG o CIRBE. <a href="#contacto">Infórmate al respecto</a>.</p>
+                        <p class="card-text flex-grow-1">La entidad está obligada a darte copia del contrato, del cuadro de amortización y de los extractos. Si no te la entrega, la reclamamos judicialmente.</p>
+                        <a href="#contacto" class="btn-leer-mas mt-auto mx-auto d-block">Consúltanos</a>
                     </div>
                 </div>
             </div>
@@ -418,7 +442,7 @@
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Financiación de compras con T.A.E. usurario</h3>
                             <p class="card-text flex-grow-1">Te explicamos cómo comprobar si un interés remuneratorio es o no usurario.</p>
-                            <a href="blog1.html" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
+                            <a href="/blog/financiacion-compras-interes-usurario/" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
                         </div>
                     </div>
                 </div>
@@ -428,7 +452,7 @@
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Caso de éxito: oposición a un monitorio</h3>
                             <p class="card-text flex-grow-1">Cómo ayudamos a un cliente a defenderse de un banco que reclamaba 25.678,47€.</p>
-                            <a href="blog2.html" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
+                            <a href="/blog/caso-exito-oposicion-monitorio/" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
                         </div>
                     </div>
                 </div>
@@ -437,12 +461,13 @@
                         <img src="images/blog3.jpg" class="card-img-top" alt="Reclamación de deuda" loading="lazy">
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Reclamación de deuda por empresa de recobro</h3>
-                            <p class="card-text flex-grow-1">Consejos para no pagar intereses o comisiones abusivas e indebidas. <a href="/defensa-fondos-de-recobro/">Cómo defenderte de un fondo de recobro</a>.</p>
-                            <a href="blog3.html" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
+                            <p class="card-text flex-grow-1">Consejos para no pagar intereses o comisiones abusivas e indebidas.</p>
+                            <a href="/blog/reclamacion-deuda-empresa-recobro/" class="btn-leer-mas mt-auto mx-auto d-block">Leer Más</a>
                         </div>
                     </div>
                 </div>
             </div>
+            <p class="text-center mt-2"><a href="/blog/" class="btn-leer-mas d-inline-block">Ver todos los artículos</a></p>
         </div>
     </section>
 
@@ -605,6 +630,7 @@
     <footer class="bg-dark text-white text-center py-4">
         <div class="container">
             <p class="mb-2">© 2026 Jurentis. Todos los derechos reservados.</p>
+            <p class="mb-2 small"><a href="/reclamar-tarjeta-revolving/" class="text-white text-decoration-underline">Tarjetas revolving</a> · <a href="/prestamos-y-creditos-al-consumo/" class="text-white text-decoration-underline">Préstamos y créditos al consumo</a> · <a href="/defensa-fondos-de-recobro/" class="text-white text-decoration-underline">Deudas con fondos de recobro</a> · <a href="/reclamaciones-hipoteca/" class="text-white text-decoration-underline">Reclamaciones de hipoteca</a> · <a href="/blog/" class="text-white text-decoration-underline">Blog</a></p>
             <p class="mb-2">
                 <a href="https://www.instagram.com/jurentis.abogados" target="_blank" class="text-white mx-2" aria-label="Instagram">
                     <i class="fab fa-instagram fa-lg"></i>
