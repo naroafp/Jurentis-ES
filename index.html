@@ -45,6 +45,7 @@
     
     <!-- TU CSS -->
     <link rel="stylesheet" href="styles.css?v=7.6">
+    <link rel="stylesheet" href="moderno.css?v=8">
 
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -123,7 +124,13 @@
     <!-- HERO -->
     <section id="inicio" class="hero text-white text-center py-5 position-relative overflow-hidden">
         <div class="fallback-bg"></div>
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/madrid-noche-poster.webp" aria-hidden="true">
+            <source src="images/madrid-noche.webm" type="video/webm">
+            <source src="images/madrid-noche.mp4" type="video/mp4">
+        </video>
+        <div class="hero-velo" aria-hidden="true"></div>
         <div class="container position-relative" style="z-index: 2;">
+            <span class="hero-ceja">Abogados · Derecho bancario y de consumo</span>
             <h1 class="display-4 fw-bold">Jurentis</h1>
             <p class="lead">La firma legal en la que puedes confiar, en todo el territorio nacional.</p>
             <div class="btn-center-wrapper mt-4">
@@ -131,6 +138,11 @@
                    class="btn-consulta mx-auto d-block" target="_blank">
                     CONSULTA A UN ABOGADO GRATIS
                 </a>
+            </div>
+            <div class="hero-chips">
+                <span><i class="fas fa-star"></i>5,0 en Google</span>
+                <span><i class="fas fa-clock"></i>Respuesta en menos de 24h</span>
+                <span><i class="fas fa-location-dot"></i>Online en toda España</span>
             </div>
         </div>
     </section>
@@ -292,8 +304,43 @@
                     </div>
                 </div>
             </div>
-            <p class="text-center">En <strong>JURENTIS</strong> nos adaptamos a las necesidades de cada cliente. Nuestra prioridad es ofrecer una <strong>atención personalizada</strong> y la máxima <strong>eficacia jurídica</strong>. 
-            <a href="#contacto">Contáctanos</a> para resolver tus necesidades jurídicas.</p>
+            <div class="equipo-bloque">
+                <div class="nos-comp">
+                    <div class="nos-franja"></div>
+                    <div class="nos-foto">
+                        <img class="foto-color" src="images/equipo-jurentis.webp" width="1400" height="874" alt="Ignacio Alfonso Mateos Ruiz y Naroa Fuente Puente, abogados de Jurentis, en el despacho de Plaza del Callao" loading="lazy">
+                        <img class="foto-bn" src="images/equipo-jurentis-bn.webp" width="1400" height="874" alt="" aria-hidden="true" loading="lazy">
+                    </div>
+                    <div class="nos-marca">Plaza del Callao · Madrid</div>
+                </div>
+                <div class="equipo-texto">
+                    <p class="intro-nos">En <strong>JURENTIS</strong> nos adaptamos a las necesidades de cada cliente. Nuestra prioridad es ofrecer una <strong>atención personalizada</strong> y la máxima <strong>eficacia jurídica</strong>. 
+            <a href="#contacto">Contáctanos</a> y te ayudamos a resolver tu caso.</p>
+                    <p class="intro-nos">JURENTIS nace con una idea clara: una abogacía rigurosa y resolutiva, en la que el conocimiento jurídico vaya siempre acompañado de una atención cercana y personalizada. Desde nuestra sede en la Plaza del Callao de Madrid, concebida como una <em>legal boutique</em>, combinamos la especialización de nuestros profesionales, la tecnología y una red de colaboradores en todo el territorio nacional.</p>
+                </div>
+            </div>
+            <div class="perfiles">
+                <article class="perfil">
+                    <div class="perfil-foto"><img class="foto-color" src="images/ignacio-mateos.webp" width="960" height="1200" alt="Ignacio Alfonso Mateos Ruiz, abogado de Jurentis" loading="lazy"><img class="foto-bn" src="images/ignacio-mateos-bn.webp" width="960" height="1200" alt="" aria-hidden="true" loading="lazy"></div>
+                    <div class="perfil-texto">
+                        <h3>Ignacio Alfonso Mateos Ruiz</h3>
+                        <p class="perfil-cargo">Abogado · Dirección del despacho</p>
+                        <p>Licenciado en Derecho por la Universidad de Cantabria. Tras sus prácticas en despachos de Santander, en 2015 se incorporó en Madrid a SAAS LEGAL, empresa de soluciones jurídico-tecnológicas para notarías y empresas. En 2017 se unió a UNIVE Abogados en Santander, donde ejerció como abogado y asumió la dirección comercial y de facturación del despacho.</p>
+                        <p>Hoy está al frente de JURENTIS, el proyecto que une abogacía, gestión y tecnología al servicio del cliente.</p>
+                        <p class="perfil-col">Colegiado nº 4.042 · Ilustre Colegio de la Abogacía de Cantabria</p>
+                    </div>
+                </article>
+                <article class="perfil">
+                    <div class="perfil-foto"><img class="foto-color" src="images/naroa-fuente.webp" width="960" height="1200" alt="Naroa Fuente Puente, abogada de Jurentis" loading="lazy"><img class="foto-bn" src="images/naroa-fuente-bn.webp" width="960" height="1200" alt="" aria-hidden="true" loading="lazy"></div>
+                    <div class="perfil-texto">
+                        <h3>Naroa Fuente Puente</h3>
+                        <p class="perfil-cargo">Abogada · Dirección del despacho</p>
+                        <p>Se formó en Derecho en la Universidad de Salamanca y cursó el Máster de Acceso a la Abogacía en Cantabria. Antes de JURENTIS ejerció en distintos despachos de abogados, con experiencia también en derecho laboral y de familia.</p>
+                        <p>En JURENTIS dirige, junto a Ignacio, el estudio y la defensa de los asuntos del despacho.</p>
+                        <p class="perfil-col">Colegiada nº 4.189 · Ilustre Colegio de la Abogacía de Cantabria</p>
+                    </div>
+                </article>
+            </div>
             <div class="row mt-5">
                 <div class="col-md-4 text-center mb-4">
                     <div class="value-card p-4 rounded-3 shadow-sm h-100">
@@ -324,7 +371,7 @@
                             <polygon points="30,15 40,30 30,45 20,30" fill="currentColor" opacity="0.3"/>
                         </svg>
                         <h3>Resultados</h3>
-                        <p>Más de 1.000 expedientes defendidos y más del 99% con resultado favorable para el cliente*. Solo aceptamos los asuntos que vemos viables.</p>
+                        <p>Más de 1.000 expedientes defendidos y más del 99% con resultado favorable para el cliente*. Estudiamos cada asunto a conciencia antes de recomendarte reclamar.</p>
                         <p class="text-muted mb-0" style="font-size:.75rem;line-height:1.3">*Datos internos sobre asuntos finalizados. No garantizan el resultado de cada caso.</p>
                     </div>
                 </div>
@@ -361,7 +408,7 @@
                     <div class="card service-card h-100 text-center p-4 shadow-sm d-flex flex-column">
                         <svg class="geo-icon mb-3" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="22" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17" y1="28" x2="43" y2="28" stroke="currentColor" stroke-width="2"/></svg>
                         <h3 class="card-title">Tarjetas revolving</h3>
-                        <p class="card-text flex-grow-1">Si pagas cada mes y la deuda apenas baja, puede haber usura o falta de transparencia. Reclamamos a Wizink, Cofidis, Cetelem, Carrefour PASS y otras.</p>
+                        <p class="card-text flex-grow-1">Si pagas cada mes y la deuda apenas baja, los intereses pueden ser nulos por usura o abusividad. Reclamamos a Wizink, Cofidis, Cetelem, Carrefour PASS y otras.</p>
                         <a href="/reclamar-tarjeta-revolving/" class="btn-leer-mas mt-auto mx-auto d-block">Ver más</a>
                     </div>
                 </div>
@@ -496,7 +543,7 @@
             <div class="row">
                 <div class="col-md-4 mb-4">
                     <div class="card blog-card h-100 shadow-sm">
-                        <img src="images/blog1.jpg" class="card-img-top" alt="Financiación con T.A.E. usurario" loading="lazy">
+                        <img src="images/blog1-portada.webp?v=3" class="card-img-top" alt="Financiación con T.A.E. usurario" loading="lazy">
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Financiación de compras con T.A.E. usurario</h3>
                             <p class="card-text flex-grow-1">Te explicamos cómo comprobar si un interés remuneratorio es o no usurario.</p>
@@ -516,7 +563,7 @@
                 </div>
                 <div class="col-md-4 mb-4">
                     <div class="card blog-card h-100 shadow-sm">
-                        <img src="images/blog3.jpg" class="card-img-top" alt="Reclamación de deuda" loading="lazy">
+                        <img src="images/blog3-portada.webp?v=3" class="card-img-top" alt="Reclamación de deuda" loading="lazy">
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title">Reclamación de deuda por empresa de recobro</h3>
                             <p class="card-text flex-grow-1">Consejos para no pagar intereses o comisiones abusivas e indebidas.</p>
@@ -741,6 +788,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js?v=7.3"></script>
 
+    <script>
+    (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('.producto-card,.value-card,.service-card,#opiniones .card,.blog-card,.nos-comp,.perfil,#formViabilidad');
+    var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.12});
+    els.forEach(function(el,i){el.classList.add('revelar');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el);});})();
+    </script>
 </body>
 </html>
 
