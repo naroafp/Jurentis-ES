@@ -14,6 +14,8 @@ Honorarios: si no se obtiene una resolución favorable, el cliente no paga honor
 - [Defensa frente a fondos de recobro](https://jurentis.es/defensa-fondos-de-recobro/): reclamaciones de deudas de fondos y empresas de recobro, y oposición a procesos monitorios.
 - [Reclamaciones de hipoteca](https://jurentis.es/reclamaciones-hipoteca/): gastos hipotecarios, cláusula suelo, seguros vinculados, cláusula 360/365 y comisión de subrogación.
 - [Préstamos y créditos al consumo](https://jurentis.es/prestamos-y-creditos-al-consumo/): préstamos personales, microcréditos y financiación de coches o servicios; usura, comisiones de apertura e impago y créditos vinculados.
+- [Phishing y estafas bancarias](https://jurentis.es/phishing-estafas-bancarias/): reclamación al banco de operaciones no autorizadas por phishing, llamadas falsas o duplicado de SIM.
+- [Salir de ASNEF y otros ficheros de morosos](https://jurentis.es/salir-de-asnef/): cancelación de datos por inclusión indebida e indemnización; rectificación en la CIRBE.
 
 ## Información
 
