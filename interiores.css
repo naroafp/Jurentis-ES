@@ -1,0 +1,50 @@
+/* ============ ESTILO MODERNO PARA PÁGINAS INTERIORES ============ */
+:root{--sombra-suave:0 10px 30px rgba(26,60,52,.08);--sombra-hover:0 18px 40px rgba(26,60,52,.16)}
+
+/* ---------- Cabecera de páginas de servicio y del blog ---------- */
+.servicio-hero{position:relative;padding:4.5rem 0 4.5rem !important;
+ background:linear-gradient(100deg,rgba(16,38,31,.95) 0%,rgba(26,60,52,.88) 50%,rgba(26,60,52,.62) 100%),url('/images/madrid-1280.webp') center 60%/cover no-repeat !important}
+@media (max-width:768px){.servicio-hero{padding:3rem 0 3.2rem !important;background-image:linear-gradient(180deg,rgba(16,38,31,.93) 0%,rgba(26,60,52,.84) 100%),url('/images/madrid-768.webp') !important}}
+.servicio-hero h1{font-size:clamp(2.2rem,5vw,3.4rem) !important;letter-spacing:-.01em;font-weight:bold}
+.servicio-hero .entradilla{font-size:1.2rem !important;opacity:.95}
+.migas{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(163,216,208,.35);border-radius:40px;padding:5px 14px;font-size:.82rem !important;letter-spacing:.04em}
+.cifras div{background:rgba(255,255,255,.08) !important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px !important;border:1px solid rgba(255,255,255,.16) !important;transition:transform .25s}
+.cifras div:hover{transform:translateY(-3px)}
+.servicio-hero .btn-cta{border-radius:50px !important;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.servicio-hero .btn-cta-sec{border-radius:50px !important}
+
+/* ---------- Cuerpo de las páginas de servicio ---------- */
+.servicio-cuerpo{padding-top:4rem !important;padding-bottom:4rem !important}
+.servicio-cuerpo article h2{position:relative;padding-bottom:12px;font-weight:bold;letter-spacing:-.01em}
+.servicio-cuerpo article h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--verde-medio),var(--verde-aguamarina))}
+.servicio-cuerpo article h3{font-weight:bold}
+.pasos li::marker{color:var(--verde-medio)}
+.caja-lateral{border-radius:22px !important;border:1px solid rgba(26,60,52,.08);box-shadow:var(--sombra-suave) !important;padding:1.6rem !important}
+.caja-lateral h2{font-weight:bold}
+.caja-lateral .btn{border-radius:50px !important}
+.autor{border-top:none !important;background:#fff;border-radius:16px;padding:1rem 1.2rem !important;box-shadow:var(--sombra-suave)}
+
+/* ---------- Preguntas frecuentes (acordeón) ---------- */
+.accordion-item{border:0 !important;border-radius:14px !important;margin-bottom:12px;box-shadow:var(--sombra-suave);overflow:hidden}
+.accordion-button{font-weight:bold;padding:18px 22px}
+.accordion-button:not(.collapsed){background:rgba(163,216,208,.22) !important;color:var(--verde-oscuro) !important;box-shadow:none !important}
+
+/* ---------- Listado del blog ---------- */
+.blog-card{border:1px solid rgba(26,60,52,.08) !important;border-radius:18px !important;overflow:hidden;box-shadow:var(--sombra-suave) !important;transition:transform .25s ease,box-shadow .25s ease}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover) !important}
+.blog-card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.blog-card:hover img{transform:scale(1.05)}
+.btn-leer-mas{border-radius:50px !important}
+
+/* ---------- Artículos del blog y páginas legales ---------- */
+main>section.container.py-4{padding-top:120px !important;padding-bottom:64px !important}
+main>section.container.py-4>.row>[class*="col-lg"]{background:#fff;border-radius:26px;padding:48px 52px;box-shadow:var(--sombra-suave)}
+@media (max-width:768px){main>section.container.py-4{padding-top:96px !important}main>section.container.py-4>.row>[class*="col-lg"]{padding:28px 22px;border-radius:20px}}
+main>section.container.py-4 h1{position:relative;padding-bottom:18px;letter-spacing:-.01em}
+main>section.container.py-4 h1::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--verde-medio),var(--verde-aguamarina))}
+main>section.container.py-4 img.img-fluid{border-radius:18px !important;box-shadow:var(--sombra-suave)}
+.article-content h2,main>section.container.py-4 h2{color:var(--verde-oscuro);font-weight:bold;margin-top:2rem}
+.article-content{font-size:1.05rem;line-height:1.75}
+main>section.container.py-4 .btn{border-radius:50px !important}
+.migas a,.migas a:link,.migas a:visited{color:var(--verde-aguamarina) !important;text-decoration:underline}
+main>section.container.py-4{padding-top:104px !important}
