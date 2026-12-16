@@ -18,4 +18,5 @@ Honorarios: si no se obtiene una resolución favorable, el cliente no paga honor
 ## Información
 
 - [Página principal](https://jurentis.es/)
+- [Blog](https://jurentis.es/blog/): artículos y casos reales anonimizados.
 - [Aviso legal](https://jurentis.es/aviso-legal.html)
