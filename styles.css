@@ -178,7 +178,7 @@ a:hover, a:active {
 /* ==================== HERO ==================== */
 .hero {
     min-height: 500px;
-    background: linear-gradient(rgba(26, 60, 52, 0.8), rgba(26, 60, 52, 0.8)), url('images/madrid.png') center/cover;
+    background: linear-gradient(rgba(26, 60, 52, 0.8), rgba(26, 60, 52, 0.8)), url('images/madrid-1920.webp') center/cover;
     position: relative;
     padding-top: 80px !important;
     padding-bottom: 60px !important;
@@ -757,3 +757,10 @@ html, body { overflow-x: clip; }
     .title-oval { width: calc(100% + 16px); min-width: 0; }
     #cookie-banner .cookie-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 }
+
+/* RENDIMIENTO (16/12/2026): imagen de cabecera ligera por tamaño de pantalla */
+@media (max-width: 1280px) { .hero { background-image: linear-gradient(rgba(26, 60, 52, 0.8), rgba(26, 60, 52, 0.8)), url('images/madrid-1280.webp'); } }
+@media (max-width: 768px) { .hero { background-image: linear-gradient(rgba(26, 60, 52, 0.8), rgba(26, 60, 52, 0.8)), url('images/madrid-768.webp'); } }
+/* Pie: enlaces legibles sobre fondo oscuro */
+footer a:link, footer a:visited { color: #ffffff !important; }
+footer a:hover, footer a:active { color: var(--verde-aguamarina) !important; }
