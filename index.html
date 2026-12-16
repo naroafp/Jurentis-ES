@@ -125,11 +125,11 @@
     <section id="inicio" class="hero text-white text-center py-5 position-relative overflow-hidden">
         <div class="fallback-bg"></div>
         <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/madrid-noche-4k-poster.webp" aria-hidden="true">
-            <source src="images/madrid-noche-4k-720.webm" type="video/webm" media="(max-width: 900px)">
             <source src="images/madrid-noche-4k-720.mp4" type="video/mp4" media="(max-width: 900px)">
-            <source src="images/madrid-noche-4k.webm" type="video/webm">
             <source src="images/madrid-noche-4k.mp4" type="video/mp4">
+            <source src="images/madrid-noche-4k.webm" type="video/webm">
         </video>
+        <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;v.muted=true;var p=function(){var r=v.play();if(r&&r.catch)r.catch(function(){});};if(v.readyState>=2)p();else v.addEventListener('canplay',p,{once:true});document.addEventListener('touchstart',p,{once:true,passive:true});})();</script>
         <div class="hero-velo" aria-hidden="true"></div>
         <div class="container position-relative" style="z-index: 2;">
             <span class="hero-ceja">Abogados · Derecho bancario y de consumo</span>
