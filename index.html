@@ -124,7 +124,7 @@
     <section id="inicio" class="hero text-white text-center py-5 position-relative overflow-hidden">
         <div class="fallback-bg"></div>
         <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/madrid-sol-poster.webp" aria-hidden="true">
-            <source src="images/madrid-sol-atardecer-720.mp4" type="video/mp4" media="(max-width: 900px)">
+            <source src="images/madrid-sol-atardecer-v.mp4" type="video/mp4" media="(orientation: portrait)">
             <source src="images/madrid-sol-atardecer.mp4" type="video/mp4">
         </video>
         <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;v.muted=true;var p=function(){var r=v.play();if(r&&r.catch)r.catch(function(){});};if(v.readyState>=2)p();else v.addEventListener('canplay',p,{once:true});document.addEventListener('touchstart',p,{once:true,passive:true});})();</script>
@@ -667,7 +667,7 @@
     <!-- CONTACTO -->
     <section id="contacto" class="py-5">
         <video class="contacto-video" muted loop playsinline preload="none" poster="images/despacho-cuadros-poster.webp" aria-hidden="true">
-            <source data-src="images/despacho-cuadros-720.mp4" type="video/mp4" media="(max-width: 900px)">
+            <source data-src="images/despacho-cuadros-v.mp4" type="video/mp4" media="(orientation: portrait)">
             <source data-src="images/despacho-cuadros.mp4" type="video/mp4">
         </video>
         <script>(function(){var v=document.querySelector('.contacto-video');if(!v||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();v.querySelectorAll('source').forEach(function(s){s.src=s.dataset.src;});v.load();var r=v.play();if(r&&r.catch)r.catch(function(){});},{rootMargin:'300px'});io.observe(v);})();</script>
