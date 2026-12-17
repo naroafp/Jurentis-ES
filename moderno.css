@@ -3,9 +3,9 @@
 
 /* ---------- Cabecera ---------- */
 .hero{min-height:78vh;display:flex;align-items:center;text-align:left !important;padding:120px 0 90px !important;
- background-image:linear-gradient(100deg,rgba(16,38,31,.94) 0%,rgba(26,60,52,.86) 42%,rgba(26,60,52,.35) 100%),url('images/madrid-noche-4k-poster.webp') !important;background-size:cover !important;background-position:center 60% !important}
-@media (max-width:1280px){.hero{background-image:linear-gradient(100deg,rgba(16,38,31,.94) 0%,rgba(26,60,52,.86) 42%,rgba(26,60,52,.35) 100%),url('images/madrid-noche-4k-poster.webp') !important}}
-@media (max-width:768px){.hero{background-image:linear-gradient(180deg,rgba(16,38,31,.92) 0%,rgba(26,60,52,.80) 70%,rgba(26,60,52,.55) 100%),url('images/madrid-noche-4k-poster-768.webp') !important;min-height:auto;padding:96px 0 64px !important}}
+ background-image:linear-gradient(100deg,rgba(16,38,31,.94) 0%,rgba(26,60,52,.86) 42%,rgba(26,60,52,.35) 100%),url('images/madrid-sol-poster.webp') !important;background-size:cover !important;background-position:center 60% !important}
+@media (max-width:1280px){.hero{background-image:linear-gradient(100deg,rgba(16,38,31,.94) 0%,rgba(26,60,52,.86) 42%,rgba(26,60,52,.35) 100%),url('images/madrid-sol-poster.webp') !important}}
+@media (max-width:768px){.hero{background-image:linear-gradient(180deg,rgba(16,38,31,.92) 0%,rgba(26,60,52,.80) 70%,rgba(26,60,52,.55) 100%),url('images/madrid-sol-poster-768.webp') !important;min-height:auto;padding:96px 0 64px !important}}
 .hero .container{max-width:1140px}
 .hero-ceja{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--verde-aguamarina);border:1px solid rgba(163,216,208,.45);border-radius:40px;padding:7px 16px;margin-bottom:22px}
 .hero h1{font-size:clamp(3rem,7vw,5.6rem) !important;letter-spacing:-.02em;line-height:1;margin-bottom:18px;text-shadow:none !important}
@@ -177,3 +177,8 @@ section{padding-top:88px !important;padding-bottom:88px !important}
 .nos-foto img{transform:scale(1.08);transform-origin:center 45%}
 .nos-marca{font-size:1.05rem !important;letter-spacing:.26em !important;font-weight:bold}
 @media (max-width:900px){.nos-marca{font-size:.78rem !important;letter-spacing:.16em !important}}
+
+/* Vídeo de fondo en Contacto */
+.contacto-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#contacto::before{z-index:1}
+#contacto>.container{z-index:2}
