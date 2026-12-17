@@ -6,7 +6,7 @@
     <meta name="description" content="Gracias por contactar con Jurentis. Te responderemos en menos de 24 horas.">
     <meta name="keywords" content="abogados Madrid, consulta gratuita, Jurentis, contacto">
     <meta name="author" content="Jurentis">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, follow">
     <meta property="og:title" content="¡Gracias! | Jurentis - Abogados en Madrid">
     <meta property="og:description" content="Tu mensaje ha sido enviado. Te responderemos en menos de 24 horas.">
     <meta property="og:image" content="https://jurentis.es/images/logo.png">
@@ -40,6 +40,13 @@
         window.gtag = function () { dataLayer.push(arguments); };
         gtag('js', new Date());
         gtag('config', 'G-X4PKPWF0KR', { anonymize_ip: true });
+        // Envío del formulario de contacto: solo si se llega desde una página de la propia web
+        // (evita contar recargas o visitas directas a gracias.html)
+        try {
+          if (document.referrer && new URL(document.referrer).hostname === location.hostname) {
+            gtag('event', 'contacto_formulario', { pagina: new URL(document.referrer).pathname });
+          }
+        } catch (e) {}
       };
       try { if (localStorage.getItem('jurentis-cookies') === 'aceptadas') window.jurentisCargarAnalitica(); } catch (e) {}
     </script>
