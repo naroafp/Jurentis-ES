@@ -113,10 +113,22 @@ document.addEventListener("DOMContentLoaded", function () {
                            `Nombre: *${nombre}*\n` +
                            `Teléfono: *${tel}*\n` +
                            `Email: ${email}\n\n` +
-                           `Envía aquí tu contrato o factura (PDF o foto) y te respondemos GRATIS en menos de 24h.\n\n` +
+                           (producto.value === 'Me reclaman una deuda'
+                               ? `Envía aquí la notificación o el documento que has recibido (PDF o foto) e indícanos la fecha en que te llegó: si es del juzgado, el plazo para responder es breve. Te respondemos GRATIS en menos de 24h.\n\n`
+                               : `Envía aquí tu contrato o factura (PDF o foto) y te respondemos GRATIS en menos de 24h.\n\n`) +
                            `¡Gracias!`;
 
             const whatsappURL = `https://wa.me/34672857131?text=${encodeURIComponent(mensaje)}`;
+            // Medición (solo si el usuario aceptó las cookies analíticas): el botón no es un enlace,
+            // así que el contador general de clics a WhatsApp no lo registra
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'contacto_whatsapp', {
+                    pagina: location.pathname,
+                    ubicacion: 'formulario_viabilidad',
+                    producto: producto.value,
+                    transport_type: 'beacon'
+                });
+            }
             window.open(whatsappURL, '_blank');
 
             // DESELECCIONAR + LIMPIAR FORM
