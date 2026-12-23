@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jurentis.es/</loc><priority>1.0</priority></url>
-  <url><loc>https://jurentis.es/reclamar-tarjeta-revolving/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/defensa-fondos-de-recobro/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/reclamaciones-hipoteca/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/prestamos-y-creditos-al-consumo/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/phishing-estafas-bancarias/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/salir-de-asnef/</loc><priority>0.9</priority></url>
-  <url><loc>https://jurentis.es/blog/</loc><priority>0.7</priority></url>
-  <url><loc>https://jurentis.es/blog/financiacion-compras-interes-usurario/</loc><priority>0.6</priority></url>
-  <url><loc>https://jurentis.es/blog/caso-exito-oposicion-monitorio/</loc><priority>0.6</priority></url>
-  <url><loc>https://jurentis.es/blog/reclamacion-deuda-empresa-recobro/</loc><priority>0.6</priority></url>
+  <url><loc>https://jurentis.es/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jurentis.es/reclamar-tarjeta-revolving/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/defensa-fondos-de-recobro/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/reclamaciones-hipoteca/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/prestamos-y-creditos-al-consumo/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/phishing-estafas-bancarias/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/salir-de-asnef/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://jurentis.es/blog/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://jurentis.es/blog/tarjeta-pass-carrefour-tribunal-supremo/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jurentis.es/blog/wizink-desiste-recurso-tribunal-supremo/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jurentis.es/blog/financiacion-compras-interes-usurario/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jurentis.es/blog/caso-exito-oposicion-monitorio/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jurentis.es/blog/reclamacion-deuda-empresa-recobro/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
 </urlset>
