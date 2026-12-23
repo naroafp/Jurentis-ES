@@ -764,3 +764,8 @@ html, body { overflow-x: clip; }
 /* Pie: enlaces legibles sobre fondo oscuro */
 footer a:link, footer a:visited { color: #ffffff !important; }
 footer a:hover, footer a:active { color: var(--verde-aguamarina) !important; }
+
+/* Menú en una sola línea en portátiles medianos (992-1199px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-nav .nav-link { white-space: nowrap; padding-left: .45rem !important; padding-right: .45rem !important; font-size: .95rem; }
+}
