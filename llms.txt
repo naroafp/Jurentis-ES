@@ -21,4 +21,6 @@ Honorarios: en las reclamaciones frente a entidades financieras, si no se obtien
 
 - [Página principal](https://jurentis.es/)
 - [Blog](https://jurentis.es/blog/): artículos y casos reales anonimizados.
+- [Caso: tarjeta Pass de Carrefour en el Tribunal Supremo](https://jurentis.es/blog/tarjeta-pass-carrefour-tribunal-supremo/): STS 257/2025 (ECLI:ES:TS:2025:596); nulidad del interés remuneratorio de una tarjeta revolving por falta de transparencia, tras allanamiento de la entidad.
+- [Caso: WiZink desiste de su recurso ante el Tribunal Supremo](https://jurentis.es/blog/wizink-desiste-recurso-tribunal-supremo/): decreto del TS de 8/5/2026; desistimiento con costas y firmeza de la sentencia favorable a la clienta.
 - [Aviso legal](https://jurentis.es/aviso-legal.html)
